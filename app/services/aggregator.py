@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Dict,  List, Tuple
+from typing import Dict, List, Tuple
 
 from ..models.item import Item
 from ..parsers.rss import parse_rss
@@ -40,4 +40,3 @@ def aggregate(sources: Dict[str, str]) -> Tuple[List[Item], dict[str, int]]:
         "errors": errors,
     }
     return new_items, stats
-
