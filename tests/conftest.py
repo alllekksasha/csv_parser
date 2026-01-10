@@ -10,7 +10,6 @@ if str(ROOT) not in sys.path:
 
 
 class FeedEntry(dict):
-   
     def __init__(self, *args, published_parsed=None, **kwargs):
         super().__init__(*args, **kwargs)
         self.published_parsed = published_parsed
@@ -19,8 +18,11 @@ class FeedEntry(dict):
 @pytest.fixture
 def mock_feed():
     entry = FeedEntry(
-        {"title": "Test title", "link": "https://example.com/1", "author": "Test Author"},
+        {
+            "title": "Test title", 
+            "link": "https://example.com/1", 
+            "author": "Test Author"
+        },
         published_parsed=(2026, 1, 8, 10, 0, 0),
     )
     return SimpleNamespace(entries=[entry])
-
