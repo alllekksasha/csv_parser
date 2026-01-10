@@ -24,8 +24,6 @@ def mock_feed():
             "link": "https://example.com/1", 
             "author": "Test Author"
         },
-        published_parsed=(2026, 1, 8, 10, 0, 0),
+         published_parsed=(2026, 1, 8, 10, 0, 0),
     )
     return SimpleNamespace(entries=[entry])
-
-
