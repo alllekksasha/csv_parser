@@ -26,6 +26,9 @@ jobs:
           pip install -r requirements.txt
           pip install -r requirements-dev.txt
 
+      - name: Build check (compile)
+        run: python -m compileall app
+
       - name: Run linter (ruff)
         run: ruff check .
 
