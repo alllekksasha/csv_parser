@@ -24,5 +24,6 @@ def test_export_to_csv_creates_file(tmp_path, monkeypatch):
     with open(path, "r", encoding="utf-8-sig") as f:
         header = f.readline().strip()
 
-    # У вас delimiter=";" для Excel, поэтому заголовок тоже с ';'
+   
     assert header == "title;link;published_at;author;source"
+
