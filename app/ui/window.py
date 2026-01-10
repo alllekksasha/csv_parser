@@ -21,7 +21,13 @@ class RBtn:
                  text: str, bg: str, fg: str, cmd):
         self.cmd = cmd
         self.rect = rr(c, x, y, x+w, y+h, r, fill=bg, outline="")
-        self.txt = c.create_text(x+w//2, y+h//2, text=text, fill=fg, font=("Segoe UI", 12, "bold"))
+        self.txt = c.create_text(
+            x + w // 2,
+            y + h // 2,
+            text=text,
+            fill=fg,
+            font=("Segoe UI", 12, "bold"),
+        )
         c.tag_bind(self.rect, "<Button-1>", lambda e: self.cmd())
         c.tag_bind(self.txt, "<Button-1>",  lambda e: self.cmd())
 
@@ -40,16 +46,40 @@ class RSSWindow:
         self._ui()
 
     def _ui(self) -> None:
-        c = self.canvas = tk.Canvas(self.root, width=560, height=320, bg=self.BG, highlightthickness=0)
+        c = self.canvas = tk.Canvas(
+            self.root, 
+            width=560, 
+            height=320, 
+            bg=self.BG, 
+            highlightthickness=0
+        )
         c.pack(fill="both", expand=True)
 
         rr(c, 30, 30, 530, 290, 20, fill=self.CARD, outline="")
-        c.create_text(280, 70, text="Экспорт новостей в CSV", fill=self.TEXT, font=("Segoe UI", 16, "bold"))
-        c.create_text(280, 115,
-                      text="Источник: lenta.ru/rss/news\nНажмите кнопку, чтобы сохранить CSV в output/",
-                      fill=self.MUTED, font=("Segoe UI", 10), justify="center")
+        c.create_text(
+            280, 
+            70, 
+            text="Экспорт новостей в CSV", 
+            fill=self.TEXT, 
+            font=("Segoe UI", 16, "bold")
+        )
+        c.create_text(
+            280, 
+            115,
+            text="Источник: lenta.ru/rss/news\n" 
+            "Нажмите кнопку, чтобы сохранить CSV в output/",
+            fill=self.MUTED, 
+            font=("Segoe UI", 10), 
+            justify="center"
+        )
 
-        self.status = c.create_text(280, 155, text="Готово к экспорту", fill=self.MUTED, font=("Segoe UI", 10))
+        self.status = c.create_text(
+            280, 
+            155, 
+            text="Готово к экспорту", 
+            fill=self.MUTED, 
+            font=("Segoe UI", 10)
+        )
 
         y, h = 185, 46
         RBtn(c, 160, y, 200, h, 18, "СОХРАНИТЬ CSV", self.ACCENT, "white", self.export)
@@ -67,8 +97,9 @@ class RSSWindow:
             items, stats = aggregate({SOURCE_NAME: RSS_URL})
             path = export_to_csv(items)
             self.root.after(0, lambda: self._ok(path, stats))
-        except Exception as e:
-            self.root.after(0, lambda: self._err(str(e)))
+        except Exception as exc:
+            msg = str(exc)
+            self.root.after(0, lambda m=msg: self._err(m))
 
     def _ok(self, path: str, stats: dict[str, int]) -> None:
         self._set_status("Экспорт завершён ✅")
@@ -87,8 +118,9 @@ class RSSWindow:
 
     def clear_dedup(self) -> None:
         p = os.path.join("data", "seen_links.json")
-        if not messagebox.askyesno("Очистить историю",
-                                   "Удалить историю дедупликации?\nСледующий экспорт выгрузит новости заново."):
+        if not messagebox.askyesno("Очистить историю" ,
+                                   "Удалить историю дедупликации?\n"
+                                   "Следующий экспорт выгрузит новости заново."):
             return
         try:
             if os.path.exists(p):
