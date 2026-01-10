@@ -10,7 +10,7 @@ if str(ROOT) not in sys.path:
 
 
 class FeedEntry(dict):
-    """Entry, совместимый с вашим парсером: есть .get и есть published_parsed как атрибут."""
+   
     def __init__(self, *args, published_parsed=None, **kwargs):
         super().__init__(*args, **kwargs)
         self.published_parsed = published_parsed
@@ -23,3 +23,4 @@ def mock_feed():
         published_parsed=(2026, 1, 8, 10, 0, 0),
     )
     return SimpleNamespace(entries=[entry])
+
